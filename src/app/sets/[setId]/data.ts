@@ -7,7 +7,9 @@ import { SetObject } from '@/src/shared-types/card-index';
 export async function getCachedSetData(setId: string) {
     'use cache';
     cacheTag('set-data', `set-${setId}`);
-    cacheLife('days');
+    // Daily market job still calls revalidateTag('set-data') when prices move.
+    // Natural TTL is long so idle set pages do not background-rebuild.
+    cacheLife('catalog');
 
     const setWithCards = await prisma.set.findUnique({
         where: { id: setId },
