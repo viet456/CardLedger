@@ -159,7 +159,9 @@ async function getCardDataRaw(cardId: string): Promise<DenormalizedCard | null> 
 export async function getCachedCardData(cardId: string) {
     'use cache';
     cacheTag('card-data', 'card-details', `card-${cardId}`);
-    cacheLife('weeks');
+    // 'catalog': monthly background revalidate — card metadata is static.
+    // JSON-LD MarketStats may lag; live prices are client-side (see #119).
+    cacheLife('catalog');
 
     return getCardDataRaw(cardId);
 }
@@ -301,7 +303,7 @@ async function getRelatedCardsRaw(cardId: string): Promise<RelatedCardsData | nu
 export async function getCachedRelatedCards(cardId: string): Promise<RelatedCardsData | null> {
     'use cache';
     cacheTag('card-data', 'card-related', `card-${cardId}`);
-    cacheLife('weeks');
+    cacheLife('catalog');
 
     return getRelatedCardsRaw(cardId);
 }
