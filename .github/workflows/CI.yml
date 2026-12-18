@@ -9,7 +9,7 @@ on:
 jobs:
     build-and-test:
         name: 🛡️ Build, Lint & Test
-        runs-on: ubuntu-latest
+        runs-on: blacksmith-2vcpu-ubuntu-2604
 
         env:
             DATABASE_URL: 'postgresql://postgres:password@localhost:5432/cardledger'
