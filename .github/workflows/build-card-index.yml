@@ -19,7 +19,7 @@ on:
 
 jobs:
     build:
-        runs-on: ubuntu-latest
+        runs-on: blacksmith-2vcpu-ubuntu-2604
         timeout-minutes: 60
 
         # Run only if the 'Populate' workflow succeeded OR if it was a push/manual run
